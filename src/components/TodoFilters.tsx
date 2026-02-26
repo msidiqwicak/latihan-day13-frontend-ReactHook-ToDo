@@ -1,9 +1,9 @@
+import type { Filter } from "../types/todo";
+
 interface TodoFiltersProps {
   count: number;
-  filter: "all" | "active" | "completed";
-  setFilter: React.Dispatch<
-    React.SetStateAction<"all" | "active" | "completed">
-  >;
+  filter: Filter;
+  setFilter: (filter: Filter) => void;
   onClear: () => void;
   darkMode: boolean;
 }
@@ -15,17 +15,27 @@ export default function TodoFilters({
   onClear,
   darkMode,
 }: TodoFiltersProps) {
+  const filters: Filter[] = ["all", "active", "completed"];
+
   return (
-    <div className="flex justify-between items-center px-6 py-4 text-sm  cursor-pointer">
+    <div
+      className={`flex justify-between items-center px-6 py-4 text-sm ${
+        darkMode ? "text-gray-400" : "text-gray-500"
+      }`}
+    >
       <span>{count} items left</span>
 
-      <div className="hidden md:flex space-x-4  cursor-pointer">
-        {(["all", "active", "completed"] as const).map((item) => (
+      <div className="flex gap-4">
+        {filters.map((item) => (
           <button
             key={item}
             onClick={() => setFilter(item)}
-            className={`capitalize font-bold ${
-              filter === item ? "text-blue-500" : ""
+            className={`capitalize font-bold transition-colors ${
+              filter === item
+                ? "text-blue-500"
+                : darkMode
+                  ? "hover:text-gray-200"
+                  : "hover:text-gray-700"
             }`}
           >
             {item}
@@ -33,7 +43,14 @@ export default function TodoFilters({
         ))}
       </div>
 
-      <button className=" cursor-pointer"onClick={onClear}>Clear Completed</button>
+      <button
+        onClick={onClear}
+        className={`transition-colors ${
+          darkMode ? "hover:text-gray-200" : "hover:text-gray-700"
+        }`}
+      >
+        Clear Completed
+      </button>
     </div>
   );
 }
